@@ -13,3 +13,5 @@ jobs:
       - uses: renovatebot/github-action@v46.1.14
         with:
           token: ${{ secrets.RENOVATE_TOKEN }}
+        env:
+          RENOVATE_ALLOWED_POST_UPGRADE_COMMANDS: '["^bash hack/bump-chart-version\\.sh$"]'
