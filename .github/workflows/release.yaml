@@ -132,8 +132,10 @@ jobs:
       - name: Commit changes
         run: |
           git add README.md
-          git commit -m "docs: update README with Helm charts table including chart type"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: update README with Helm charts table including chart type"
+            git push
+          fi
 
       - name: Merge main to gh-pages
         run: |
